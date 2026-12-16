@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="聴いて、まねして、音と遊ぼう。はじめてのピアノ音遊び。">
+<title>おとまねピアノ</title>
+<style>
+:root{color-scheme:light;--ink:#283d45;--sub:#596e75;--teal:#237b75;--paper:#fff;--line:#dce8e3;--cream:#fff8ed;--purple:#8d67b7;--shadow:0 8px 0 #e8dfcf,0 14px 28px #63594010}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 5%,#ffefd8 0,transparent 42%),radial-gradient(ellipse at 95% 55%,#e0f4e9 0,transparent 45%),var(--cream);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;min-height:100dvh;line-height:1.5}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #147a8e;outline-offset:4px}button:disabled{cursor:default} [hidden]{display:none!important}
+.shell{max-width:780px;margin:auto;padding:20px 18px max(26px,env(safe-area-inset-bottom));}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:850;letter-spacing:.03em}.logo{width:42px;height:42px;border-radius:14px;background:#237b75;color:white;display:grid;place-items:center;font-size:27px;box-shadow:0 3px 0 #15554e}.volume{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e8e3d7;border-radius:100px;padding:7px 12px;color:var(--sub);font-size:14px}.volume input{width:86px;accent-color:var(--teal)}.volume span{white-space:nowrap}.panel{background:#fff;border:1px solid #e8e4d8;border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.hero{text-align:center;padding:18px 8px 22px}.hero-art{display:flex;justify-content:center;align-items:center;height:100px;gap:15px;margin-bottom:8px}.floating{font-size:37px;color:#f0a159;transform:rotate(-12deg)}.floating.right{color:#8b80cb;transform:rotate(15deg);font-size:42px}.mini-piano{width:160px;height:82px;background:#2d4e53;border:6px solid #2d4e53;border-bottom-width:9px;border-radius:15px;display:flex;gap:3px;position:relative;transform:rotate(-5deg);box-shadow:0 9px 0 #f2dabe}.mini-piano i{flex:1;background:#fff;border-radius:4px 4px 6px 6px;border-bottom:8px solid var(--c)}.mini-piano b{width:16px;height:43px;position:absolute;top:0;border-radius:0 0 5px 5px;background:#2d4e53}.hero h1{font-size:clamp(32px,7vw,49px);letter-spacing:-.05em;line-height:1.15;margin:5px 0 12px;font-weight:950}.hero h1 span{color:var(--teal)}.hero p{margin:0;color:var(--sub);font-size:16px}.select-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px}.select-title h2{font-size:19px;margin:0}.select-title small{font-size:14px;color:var(--sub)}.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.level{text-align:left;display:flex;align-items:center;gap:11px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:14px 12px;min-height:94px;color:var(--ink);box-shadow:0 3px 0 #e8eee9;position:relative}.level[aria-pressed=true]{border-color:var(--teal);background:#effaf4;box-shadow:0 3px 0 #93c8b6}.level[aria-pressed=true]::after{content:"✓";position:absolute;right:10px;top:7px;color:var(--teal);font-weight:900}.level-icon{background:var(--bg);color:var(--fg);display:grid;place-items:center;flex-shrink:0;width:41px;height:41px;border-radius:14px;font-weight:900;font-size:20px}.level strong{display:block;font-size:17px;line-height:1.3}.level small{display:block;color:var(--sub);font-size:12px;margin-top:4px}.primary{background:var(--teal);border:0;color:white;font-weight:850;font-size:19px;border-radius:17px;min-height:60px;padding:12px 22px;box-shadow:0 5px 0 #185b54;width:100%;transition:transform .1s}.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #185b54}.primary:disabled{opacity:.65}.start{margin-top:20px;}.footnote{font-size:13px;color:var(--sub);text-align:center;margin:20px 0 0}.game-head{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}.back{border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 12px;color:var(--ink);font-weight:700;min-height:44px}.progress{display:flex;gap:6px;align-items:center}.progress i{width:25px;height:10px;border-radius:10px;background:#dbe7e0}.progress i.done{background:#58a58a}.progress i.current{background:#e6a34e}.game-title{text-align:center;margin:0 0 5px;font-size:25px;line-height:1.25}.question{text-align:center;font-size:14px;color:var(--sub);font-weight:750;margin:0 0 14px}.staff-card{background:#fffcf5;border:1px solid #f0e8d8;border-radius:18px;padding:10px 10px 8px;margin-bottom:16px;position:relative}.staff-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:750}.staff-top span:last-child{font-variant-numeric:tabular-nums}.staff{display:block;width:100%;height:auto;max-height:160px}.slots{display:flex;justify-content:center;gap:6px;margin-top:1px;min-height:11px}.slots i{height:8px;width:20px;border-radius:10px;background:#e0ded6}.status{min-height:68px;display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;font-size:17px;font-weight:800;margin:0 0 12px;color:var(--teal);background:#edf8f1;border-radius:15px;padding:8px}.status.wrong{background:#fff0ed;color:#b94b4b}.status.correct{background:#e6f9ed;color:#21734c}.status .mark{font-size:34px;line-height:1;font-weight:900}.actions{display:flex;gap:9px;margin-bottom:16px}.secondary{flex:1;min-height:49px;border:2px solid #b6d7d0;border-radius:14px;color:var(--teal);background:#fff;font-weight:850;padding:8px}.secondary:disabled{opacity:.45}.action-next{flex:1;min-height:49px;font-size:16px;box-shadow:0 3px 0 #185b54}.keyboard{padding:8px;background:#2d4e53;border-radius:17px;display:flex;gap:4px;box-shadow:0 5px 0 #1e3438;position:relative}.key{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:clamp(112px,27vw,180px);border:0;border-radius:5px 5px 10px 10px;background:linear-gradient(#fff,#fff 45%,var(--pale));box-shadow:inset 0 -7px 0 var(--nc);color:#263c43;font-weight:900;padding:12px 1px 17px;font-size:clamp(15px,4.3vw,23px);transition:background .1s,transform .1s;user-select:none;-webkit-user-select:none}.key .dot{width:13px;height:13px;background:var(--nc);border-radius:100%}.key small{font-size:11px;color:#52646a;font-weight:700}.key.playing{background:var(--nc);transform:translateY(3px);box-shadow:inset 0 -3px 0 #0002}.key:disabled{opacity:1}.key:disabled:not(.playing){filter:saturate(.65)}.key.active:active{transform:translateY(3px);background:var(--pale)}.hint{text-align:center;margin:15px 0 0;font-size:13px;color:var(--sub)}.misses{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--sub);font-size:13px;margin-top:16px}.misses b{font-size:19px;color:#d4ded8;line-height:1}.misses b.hit{color:#c84f50}.end{text-align:center;padding:32px 20px}.end-icon{font-size:70px;line-height:1.2;margin-bottom:10px}.end h2{font-size:34px;margin:6px 0}.end p{color:var(--sub);margin:8px 0 24px}.end .primary{margin-bottom:14px}.end .back{width:100%;min-height:53px}.notice{color:#b94b4b;text-align:center;font-size:14px;margin:12px 0 0}.music-note{font-size:26px;fill:#657c79}
+@media(max-width:480px){.shell{padding:14px 12px max(20px,env(safe-area-inset-bottom))}.top{margin-bottom:15px}.brand{font-size:14px}.logo{width:36px;height:36px}.volume{padding:6px 9px;gap:5px}.volume input{width:65px}.volume span{font-size:12px}.panel{padding:16px;border-radius:22px}.hero{padding:12px 0 20px}.hero-art{height:88px}.select-title h2{font-size:17px}.levels{gap:8px}.level{padding:12px 8px;gap:8px;min-height:88px}.level-icon{width:32px;height:36px;font-size:17px}.level strong{font-size:15px}.level small{font-size:12px}.game-head{gap:6px}.game-title{font-size:22px}.progress i{width:20px}.staff-card{margin-bottom:10px}.status{margin-bottom:10px;min-height:56px;font-size:16px}.actions{margin-bottom:12px}.key{padding-bottom:14px}.key small{font-size:10px}.keyboard{gap:3px;padding:6px;margin-left:-8px;margin-right:-8px}.key{font-size:clamp(13px,4vw,20px)}.footnote{margin-top:17px}}
+@media(max-width:340px){.level-icon{display:none}.key small{display:none}.key{height:105px}.panel{padding:12px}.volume input{width:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">♫</div>おとまねピアノ</div><label class="volume"><span>音量</span><input id="volume" type="range" min="0" max="100" value="35" aria-label="音量"></label></header>
+<section id="menu" aria-labelledby="title">
+<div class="hero"><div class="hero-art" aria-hidden="true"><span class="floating">♪</span><div class="mini-piano"><i style="--c:#ed8183"></i><i style="--c:#f5b75d"></i><i style="--c:#f3d976"></i><i style="--c:#81c59b"></i><i style="--c:#73b9d8"></i><i style="--c:#aa9bd6"></i><i style="--c:#eab2cf"></i><b style="left:10%"></b><b style="left:25%"></b><b style="left:53%"></b><b style="left:67%"></b><b style="left:82%"></b></div><span class="floating right">♫</span></div><h1 id="title">おとまね<span>ピアノ</span></h1><p>きいて、まねして、音とあそぼう。</p></div>
+<div class="panel"><div class="select-title"><h2>むずかしさをえらぼう</h2><small>全5問</small></div>
+<div class="levels" id="levels">
+<button class="level" data-level="0" aria-pressed="true"><span class="level-icon" style="--bg:#ffe9d6;--fg:#a85e25">♪</span><span><strong>はじめて</strong><small>1音・ひかりヒント</small></span></button>
+<button class="level" data-level="1" aria-pressed="false"><span class="level-icon" style="--bg:#e2f2da;--fg:#477939">♫</span><span><strong>かんたん</strong><small>2音</small></span></button>
+<button class="level" data-level="2" aria-pressed="false"><span class="level-icon" style="--bg:#dcecfb;--fg:#356c9e">♪♩</span><span><strong>ふつう</strong><small>3音</small></span></button>
+<button class="level" data-level="3" aria-pressed="false"><span class="level-icon" style="--bg:#f0e4fa;--fg:#8053a7">♫♫</span><span><strong>むずかしい</strong><small>4〜5音</small></span></button>
+</div><button class="primary start" id="start">あそびはじめる　♫</button><p class="notice" id="menuError" hidden></p></div>
+<p class="footnote">0歳からの音あそび。小さなお子さまは大人と一緒に、音量をひかえめに。</p>
+</section>
+<section id="game" hidden aria-label="ピアノゲーム">
+<div class="game-head"><button class="back" id="home">レベル選択</button><div id="progress" class="progress" aria-label="進み具合"></div><strong id="questionCount"></strong></div>
+<div class="panel">
+<h2 class="game-title" id="gameTitle">おとをきいてね</h2><p class="question" id="questionInfo"></p>
+<div class="staff-card"><div class="staff-top"><span>あなたの音符</span><span id="noteCount">0 / 1 音</span></div><svg class="staff" id="staff" viewBox="0 0 360 108" role="img" aria-label="色分けされた五線譜"></svg><div id="slots" class="slots" aria-hidden="true"></div></div>
+<div class="status" id="status" role="status" aria-live="polite"><span id="mark" class="mark"></span><span id="message"></span></div>
+<div class="actions"><button class="secondary" id="replay">♫ もう一度聴く</button><button class="primary action-next" id="next" hidden>つぎの問題</button></div>
+<div class="keyboard" id="keyboard" aria-label="ピアノ鍵盤"></div>
+<p class="hint" id="hint">お手本を聴いたら、鍵盤をタップしてね。</p>
+<div class="misses" id="misses" aria-label="連続不正解"></div>
+</div></section>
+<section id="end" class="panel end" hidden aria-live="polite"><div id="endIcon" class="end-icon" aria-hidden="true"></div><h2 id="endTitle"></h2><p id="endText"></p><button id="retry" class="primary">もう一度あそぶ</button><button id="endHome" class="back">レベル選択にもどる</button></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const notes=[
+ {name:'ド',code:'C4',midi:60,color:'#df656b',pale:'#ffe6e5'},
+ {name:'レ',code:'D4',midi:62,color:'#e39932',pale:'#fff0d5'},
+ {name:'ミ',code:'E4',midi:64,color:'#d2ad2b',pale:'#fff6cd'},
+ {name:'ファ',code:'F4',midi:65,color:'#52a879',pale:'#e3f7e9'},
+ {name:'ソ',code:'G4',midi:67,color:'#4b9dc4',pale:'#e1f3ff'},
+ {name:'ラ',code:'A4',midi:69,color:'#8b75c5',pale:'#eee6ff'},
+ {name:'シ',code:'B4',midi:71,color:'#c875a5',pale:'#fce6f4'},
+ {name:'ド',code:'C5',midi:72,color:'#df656b',pale:'#ffe6e5'}
+];
+const levels=[
+ {name:'はじめて',length:()=>1,max:8,step:0.72,light:true},
+ {name:'かんたん',length:()=>2,max:8,step:0.64,light:false},
+ {name:'ふつう',length:()=>3,max:8,step:0.55,light:false},
+ {name:'むずかしい',length:q=>q<3?4:5,max:8,step:0.46,light:false}
+];
+let level=0,question=0,streak=0,melody=[],played=[],phase='menu',run=0,clock=[],ctx=null,master=null,voices=new Set();
+let lastMelody='';
+const keyEls=[];
+function createKeys(){
+ notes.forEach((n,i)=>{let b=document.createElement('button');b.className='key';b.type='button';b.style.setProperty('--nc',n.color);b.style.setProperty('--pale',n.pale);b.setAttribute('aria-label',i===7?'高いド':n.name);b.innerHTML='<span class="dot"></span><span>'+n.name+'</span><small>'+(i===7?'高いド':n.code)+'</small>';b.addEventListener('click',()=>press(i));$('keyboard').append(b);keyEls.push(b)});
+}
+function unlock(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return Promise.reject(new Error('音声再生に対応していません'));
+ try{
+  if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=Number($('volume').value)/100*.65;master.connect(ctx.destination)}
+  return ctx.state==='running'?Promise.resolve():ctx.resume();
+ }catch(e){return Promise.reject(e)}
+}
+$('volume').addEventListener('input',()=>{if(master)master.gain.setTargetAtTime(Number($('volume').value)/100*.65,ctx.currentTime,.03)});
+function piano(midi,when=ctx.currentTime,duration=.65){
+ // Short struck-string attack, detuned strings and decaying harmonics, synthesized entirely in Web Audio.
+ const f=440*Math.pow(2,(midi-69)/12), partials=[1,.32,.16,.09,.055,.026];
+ for(let h=0;h<partials.length;h++){
+  if(f*(h+1)>=ctx.sampleRate/2)continue;
+  const o=ctx.createOscillator(),g=ctx.createGain(),a=.23*partials[h],decay=duration*(1-h*.09);
+  o.type='sine';o.frequency.value=f*(h+1)*Math.sqrt(1+.00016*h*h);
+  g.gain.setValueAtTime(0.0001,when);g.gain.exponentialRampToValueAtTime(a,when+.009);g.gain.exponentialRampToValueAtTime(Math.max(.00015,a*.16),when+Math.min(.16,decay*.42));g.gain.exponentialRampToValueAtTime(.0001,when+decay);
+  o.connect(g);g.connect(master);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect()};
+  o.start(when);o.stop(when+decay+.02);
+ }
+ const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*1.0018;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.055,when+.012);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(master);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect()};o.start(when);o.stop(when+duration+.02);
+}
+function cancel(){run++;clock.forEach(clearTimeout);clock=[];voices.forEach(o=>{try{o.stop()}catch{}});keyEls.forEach(k=>k.classList.remove('playing'))}
+function later(fn,ms,token=run){clock.push(setTimeout(()=>{if(token===run)fn()},ms))}
+function flash(i,ms){keyEls[i].classList.add('playing');later(()=>keyEls[i].classList.remove('playing'),ms)}
+function screen(which){['menu','game','end'].forEach(id=>$(id).hidden=id!==which)}
+function setPhase(next){phase=next;keyEls.forEach(k=>{k.disabled=next!=='input';k.classList.toggle('active',next==='input')});$('replay').disabled=next==='demo'||next==='correct'||next==='loading';$('next').hidden=next!=='correct'&&next!=='wrong';$('next').textContent=next==='wrong'?'もう一回':question===4?'クリア！':'つぎの問題'}
+function feedback(msg,mark='',color=''){ $('status').className='status '+color;$('mark').textContent=mark;$('message').textContent=msg}
+function staff(){
+ const lines=[28,40,52,64,76].map(y=>'<line x1="13" x2="349" y1="'+y+'" y2="'+y+'" stroke="#aebcb5" stroke-width="1.4"/>').join('');
+ let html=lines+'<text x="19" y="77" font-family="serif" font-size="56" fill="#526864">𝄞</text>';
+ played.forEach((i,j)=>{const x=85+j*54,y=88-i*6,c=notes[i].color; if(i===0)html+='<line x1="'+(x-12)+'" x2="'+(x+12)+'" y1="88" y2="88" stroke="#899a91" stroke-width="1.6"/>';html+='<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="6.4" transform="rotate(-18 '+x+' '+y+')" fill="'+c+'"/><path d="M '+(x+8)+' '+y+' V '+(y-27)+'" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"/>';});
+ $('staff').innerHTML=html;$('staff').setAttribute('aria-label',played.length?'五線譜：'+played.map(i=>notes[i].name).join('、'):'五線譜、まだ音符はありません');
+ $('noteCount').textContent=played.length+' / '+melody.length+' 音';
+ $('slots').innerHTML=melody.map((_,i)=>'<i style="background:'+(i<played.length?notes[played[i]].color:'#e0ded6')+'"></i>').join('');
+}
+function updateProgress(){
+ $('progress').innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<question||phase==='correct'&&i===question?'done':i===question?'current':'')+'"></i>').join('');
+ $('questionCount').textContent=(question+1)+' / 5';$('progress').setAttribute('aria-label',(question+(phase==='correct'?1:0))+'問クリア');
+ $('questionInfo').textContent=levels[level].name+' · '+melody.length+'音をまねしよう';
+ $('misses').innerHTML='<span>連続不正解</span>'+Array.from({length:5},(_,i)=>'<b class="'+(i<streak?'hit':'')+'">×</b>').join('');
+}
+function newMelody(){
+ const config=levels[level];let m=[];
+ do{m=Array.from({length:config.length(question)},()=>Math.floor(Math.random()*config.max))}while(m.join(',')===lastMelody);
+ lastMelody=m.join(',');return m;
+}
+function gameStart(){cancel();question=0;streak=0;lastMelody='';screen('game');newQuestion()}
+function newQuestion(){melody=newMelody();played=[];setPhase('loading');staff();updateProgress();demo()}
+async function demo(){
+ cancel();let token=run;played=[];staff();setPhase('loading');feedback('音のじゅんび中…');$('gameTitle').textContent='おとをきいてね';
+ try{await unlock();if(ctx.state!=='running')throw Error('audio')}catch{if(token===run){setPhase('input');feedback('音が出ない時は、もう一度聴くを押してね');$('gameTitle').textContent='もう一度聴いてね'}return}
+ if(token!==run)return;
+ let config=levels[level];setPhase('demo');feedback('♫ おてほんをきこう');$('hint').textContent='音が鳴り終わるまで待ってね。';
+ const base=ctx.currentTime+.1;
+ melody.forEach((n,i)=>{piano(notes[n].midi,base+i*config.step,config.step*.9);if(config.light)later(()=>flash(n,config.step*850),100+i*config.step*1000,token)});
+ later(()=>{setPhase('input');$('gameTitle').textContent='まねしてひこう！';feedback('あなたのばん！');$('hint').textContent='お手本と同じ順番で鍵盤をタップしてね。'},120+melody.length*config.step*1000,token)
+}
+function press(i){
+ if(phase!=='input')return;
+ if(ctx&&ctx.state==='running')piano(notes[i].midi);else{const token=run;unlock().then(()=>{if(token===run)piano(notes[i].midi)}).catch(()=>{})}
+ flash(i,180);played.push(i);staff();
+ if(played.length<melody.length)return;
+ const correct=played.every((n,j)=>n===melody[j]);
+ if(correct){
+  streak=0;setPhase('correct');feedback('せいかい！ すごいね！','○','correct');$('gameTitle').textContent='やったね！';$('hint').textContent='';updateProgress();
+  if(question===4){$('next').hidden=true;later(()=>finish(true),950)}
+ }else{
+  streak++;setPhase('wrong');feedback('おしい！ もう一回きいてみよう','×','wrong');$('gameTitle').textContent='だいじょうぶ、もう一回';$('hint').textContent='';updateProgress();
+  if(streak>=5){$('next').hidden=true;$('replay').disabled=true;later(()=>finish(false),1100)}
+ }
+}
+function finish(win){
+ cancel();phase='end';screen('end');$('endIcon').textContent=win?'🎉':'♫';$('endTitle').textContent=win?'ぜんもんクリア！':'またあそぼうね';$('endText').textContent=win?'5問せいかい！ すてきな音がひけたね。':'5回続けてまちがえたよ。何度でも挑戦できるよ！';
+ if(win&&ctx&&ctx.state==='running'){const base=ctx.currentTime+.1;[60,64,67,72,76,79,84].forEach((n,i)=>piano(n,base+i*.17,.75));[60,67,72,76].forEach(n=>piano(n,base+1.24,1.2))}
+}
+function menu(){cancel();phase='menu';screen('menu');$('menuError').hidden=true}
+async function start(){if(phase==='loading')return;phase='loading';$('start').disabled=true;$('menuError').hidden=true;try{await unlock();if(ctx.state!=='running')throw Error('audio');if(phase==='loading')gameStart()}catch{$('menuError').textContent='音声を再生できませんでした。音量やブラウザの設定を確認して、もう一度押してください。';$('menuError').hidden=false;phase='menu'}finally{$('start').disabled=false}}
+createKeys();
+document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{level=Number(b.dataset.level);document.querySelectorAll('.level').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))}));
+$('start').addEventListener('click',start);$('home').addEventListener('click',menu);$('endHome').addEventListener('click',menu);$('replay').addEventListener('click',()=>{if(phase==='input'||phase==='wrong'&&streak<5)demo()});$('next').addEventListener('click',()=>{if(phase==='correct'&&question<4){question++;newQuestion()}else if(phase==='wrong'&&streak<5)demo()});$('retry').addEventListener('click',()=>{unlock().then(gameStart).catch(menu)});
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|BUTTON/.test(document.activeElement.tagName))return;const i='asdfghjk'.indexOf(e.key.toLowerCase());if(i>=0&&phase==='input'){e.preventDefault();press(i)}});
+</script>
+</body>
+</html>
